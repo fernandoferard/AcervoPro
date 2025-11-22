@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Gerenciamento de Biblioteca{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'index' %}" class="logo">AcervoPro</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'book_list' %}">Livros</a></li>
+                <li><a href="{% url 'author_list' %}">Autores</a></li>
+                <li><a href="{% url 'member_list' %}">Membros</a></li>
+                <li><a href="{% url 'loan_list' %}">Empréstimos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        <!-- Conteúdo específico da página -->
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sistema de Gerenciamento de Biblioteca</p>
+    </footer>
+</body>
+</html>

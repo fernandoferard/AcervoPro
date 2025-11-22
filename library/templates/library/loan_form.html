@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Novo Empréstimo{% endblock %}
+
+{% block content %}
+    <h2>Registrar Novo Empréstimo</h2>
+    
+    <form method="post" class="data-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Registrar Empréstimo</button>
+        <a href="{% url 'loan_list' %}" class="btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

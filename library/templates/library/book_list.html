@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Livros - AcervoPro{% endblock %}
+
+{% block content %}
+    <h2>Lista de Livros</h2>
+    <a href="{% url 'book_create' %}" class="btn-primary">Adicionar Novo Livro</a>
+    
+    {% if books %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>ISBN</th>
+                <th>Disponíveis</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></td>
+                <td>{{ book.author.name }}</td>
+                <td>{{ book.isbn }}</td>
+                <td>{{ book.available_copies }} / {{ book.total_copies }}</td>
+                <td>
+                    <a href="{% url 'book_update' book.pk %}" class="btn-secondary">Editar</a>
+                    <a href="{% url 'book_delete' book.pk %}" class="btn-danger">Deletar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhum livro cadastrado.</p>
+    {% endif %}
+{% endblock %}

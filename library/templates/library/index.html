@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Início - AcervoPro{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1>Bem-vindo ao Sistema de Gerenciamento de Biblioteca</h1>
+        <p>Gerencie livros, autores, membros e empréstimos de forma eficiente.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h2>Total de Livros</h2>
+            <p class="stat-number">{{ num_books }}</p>
+            <a href="{% url 'book_list' %}" class="btn-primary">Ver Livros</a>
+        </div>
+        <div class="stat-card">
+            <h2>Membros Registrados</h2>
+            <p class="stat-number">{{ num_members }}</p>
+            <a href="{% url 'member_list' %}" class="btn-primary">Ver Membros</a>
+        </div>
+        <div class="stat-card">
+            <h2>Empréstimos Ativos</h2>
+            <p class="stat-number">{{ num_loans }}</p>
+            <a href="{% url 'loan_list' %}" class="btn-primary">Ver Empréstimos</a>
+        </div>
+    </div>
+{% endblock %}

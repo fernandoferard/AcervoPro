@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Empréstimos - AcervoPro{% endblock %}
+
+{% block content %}
+    <h2>Lista de Empréstimos</h2>
+    <a href="{% url 'loan_create' %}" class="btn-primary">Registrar Novo Empréstimo</a>
+    {% if loans %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Livro</th>
+                <th>Membro</th>
+                <th>Data de Empréstimo</th>
+                <th>Devolução Prevista</th>
+                <th>Data de Devolução</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr class="{% if loan.return_date %}returned{% else %}active{% endif %}">
+                <td><a href="{% url 'book_detail' loan.book.pk %}">{{ loan.book.title }}</a></td>
+                <td><a href="{% url 'member_detail' loan.member.pk %}">{{ loan.member.name }}</a></td>
+                <td>{{ loan.loan_date }}</td>
+                <td>{{ loan.due_date }}</td>
+                <td>
+                    {% if loan.return_date %}
+                        {{ loan.return_date }}
+                    {% else %}
+                        <form method="post" action="{% url 'return_book' loan.pk %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-success btn-small">Devolver</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Nenhum empréstimo registrado.</p>
+    {% endif %}
+{% endblock %}

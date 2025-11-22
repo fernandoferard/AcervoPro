@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Devolução{% endblock %}
+
+{% block content %}
+    <h2>Confirmar Devolução</h2>
+    <p>Tem certeza que deseja registrar a devolução do livro: <strong>{{ loan.book.title }}</strong>, emprestado para <strong>{{ loan.member.name }}</strong>?</p>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-primary">Confirmar Devolução</button>
+        <a href="{% url 'loan_list' %}" class="btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        Editar Membro - {{ form.instance.name }}
+    {% else %}
+        Adicionar Novo Membro
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>
+        {% if form.instance.pk %}
+            Editar Membro
+        {% else %}
+            Adicionar Novo Membro
+        {% endif %}
+    </h2>
+    
+    <form method="post" class="data-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Salvar</button>
+        <a href="{% url 'member_list' %}" class="btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

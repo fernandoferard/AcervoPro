@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Exclusão de Autor{% endblock %}
+
+{% block content %}
+    <h2>Confirmar Exclusão</h2>
+    <p>Tem certeza que deseja excluir o autor: <strong>{{ object.name }}</strong>?</p>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">Confirmar Exclusão</button>
+        <a href="{% url 'author_detail' object.pk %}" class="btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

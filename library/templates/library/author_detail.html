@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Autor - {{ author.name }}{% endblock %}
+
+{% block content %}
+    <h2>Detalhes do Autor</h2>
+    <div class="detail-card">
+        <p><strong>Nome:</strong> {{ author.name }}</p>
+        <h3>Livros Publicados:</h3>
+        {% if author.book_set.all %}
+        <ul class="list-group">
+            {% for book in author.book_set.all %}
+            <li><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Nenhum livro cadastrado para este autor.</p>
+        {% endif %}
+    </div>
+    <div class="actions">
+        <a href="{% url 'author_list' %}" class="btn-secondary">Voltar para a Lista</a>
+    </div>
+{% endblock %}

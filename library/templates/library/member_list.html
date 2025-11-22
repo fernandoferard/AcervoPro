@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Membros - AcervoPro{% endblock %}
+
+{% block content %}
+    <h2>Lista de Membros</h2>
+    <a href="{% url 'member_create' %}" class="btn-primary">Adicionar Novo Membro</a>
+    {% if members %}
+    <ul class="list-group">
+        {% for member in members %}
+        <li class="list-item">
+            <a href="{% url 'member_detail' member.pk %}">{{ member.name }} ({{ member.email }})</a>
+            <div class="actions">
+                <a href="{% url 'member_update' member.pk %}" class="btn-secondary btn-small">Editar</a>
+                <a href="{% url 'member_delete' member.pk %}" class="btn-danger btn-small">Deletar</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Nenhum membro cadastrado.</p>
+    {% endif %}
+{% endblock %}

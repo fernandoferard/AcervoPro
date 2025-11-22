@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Membro - {{ member.name }}{% endblock %}
+
+{% block content %}
+    <h2>Detalhes do Membro</h2>
+    <div class="detail-card">
+        <p><strong>Nome:</strong> {{ member.name }}</p>
+        <p><strong>Email:</strong> {{ member.email }}</p>
+        <p><strong>Desde:</strong> {{ member.registration_date }}</p>
+        <h3>Empréstimos Ativos:</h3>
+        {% if member.loan_set.filter.return_date__isnull=True %}
+        <ul class="list-group">
+            {% for loan in member.loan_set.filter.return_date__isnull=True %}
+            <li>Livro: <a href="{% url 'book_detail' loan.book.pk %}">{{ loan.book.title }}</a> - Devolução Prevista: {{ loan.due_date }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Nenhum empréstimo ativo.</p>
+        {% endif %}
+    </div>
+    <div class="actions">
+        <a href="{% url 'member_list' %}" class="btn-secondary">Voltar para a Lista</a>
+    </div>
+{% endblock %}
